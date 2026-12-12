@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin Dashboard - DE Progress Tech</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,system-ui;color:#fff;background:#050816;background-image:radial-gradient(600px 300px at 10% 0%,rgba(168,85,247,.28),transparent 60%),radial-gradient(600px 300px at 90% 10%,rgba(0,212,255,.22),transparent 60%),linear-gradient(180deg,#070B1E,#050816)}
+.top{padding:20px 16px 14px;background:rgba(255,255,255,.04);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.08);position:sticky;top:0;z-index:10}
+.top-inner{max-width:720px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:19px;font-weight:900;letter-spacing:.5px}
+.logo span{background:linear-gradient(90deg,#00D4FF,#A855F7,#FF4D8D);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.badge{font-size:11px;background:rgba(0,212,255,.15);border:1px solid rgba(0,212,255,.4);color:#00D4FF;padding:6px 10px;border-radius:999px;font-weight:800}
+.wrap{max-width:720px;margin:0 auto;padding:18px 16px 10px}
+.hero{background:linear-gradient(135deg,#0A0F2A,#1A0B2E 55%,#0A1A2E);border:1px solid rgba(168,85,247,.35);border-radius:22px;padding:18px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;background:radial-gradient(circle,#A855F7,transparent 70%);opacity:.5}
+.hero h1{margin:0;font-size:22px;line-height:1.25}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#00D4FF,#A855F7);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{margin:8px 0 0;color:#C7CCEA;font-size:13px;line-height:1.6}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.stat{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:14px}
+.stat b{font-size:24px}
+.stat span{color:#AAB0D6;font-size:11px;display:block;margin-top:2px}
+.card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:22px;padding:18px;margin-bottom:16px;backdrop-filter:blur(8px)}
+.card h2{margin:0;font-size:17px}
+.card p{margin:6px 0 0;color:#AAB0D6;font-size:12.5px;line-height:1.6}
+label{font-size:12px;color:#fff;font-weight:800;display:block;margin:15px 0 7px}
+input,textarea{width:100%;padding:13px 12px;border-radius:13px;border:1px solid rgba(255,255,255,.12);background:#070B1E;color:#fff;font-size:14px;outline:none}
+input:focus,textarea:focus{border-color:#A855F7;box-shadow:0 0 0 3px rgba(168,85,247,.18)}
+textarea{min-height:105px;resize:vertical;line-height:1.6}
+.btn{width:100%;border:0;padding:15px;border-radius:13px;background:linear-gradient(90deg,#00D4FF,#A855F7,#FF4D8D);color:#fff;font-weight:900;font-size:14px;margin-top:16px}
+.btn2{background:transparent;border:1px solid rgba(255,255,255,.18);margin-top:10px}
+.proj{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:15px;margin-bottom:12px}
+.proj h3{margin:0 0 6px;font-size:15px}
+.proj p{margin:0;color:#D6D9F0;font-size:13px;line-height:1.65;white-space:pre-wrap}
+.proj a{color:#00D4FF;font-size:12px;word-break:break-all;text-decoration:none}
+.row{display:flex;gap:8px;margin-top:12px}
+.del{flex:1;background:rgba(255,77,109,.12);border:1px solid rgba(255,77,109,.4);color:#FF7A9A;padding:11px;border-radius:11px;font-weight:800}
+.open{flex:1;background:rgba(0,212,255,.12);border:1px solid rgba(0,212,255,.4);color:#00D4FF;padding:11px;border-radius:11px;font-weight:800;text-align:center;text-decoration:none;font-size:13px}
+footer{text-align:center;color:#AAB0D6;font-size:12px;padding:20px 10px 30px;border-top:1px solid rgba(255,255,255,.08)}
+footer b{color:#fff}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#0A0F2A;border:1px solid #A855F7;color:#fff;padding:12px 18px;border-radius:999px;font-size:13px;font-weight:800;display:none;z-index:99;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="top"><div class="top-inner"><div class="logo">DE PROGRESS <span>TECH</span></div><div class="badge">ADMIN • LIVE</div></div></div>
+<div class="wrap">
+<div class="hero"><h1>Welcome back,<br><em>Boss.</em> Manage your work.</h1><p>Add projects here — dem go appear for your main website automatically. No image needed, description go do the work.</p></div>
+<div class="stats"><div class="stat"><b id="totalCount">0</b><span>Total Projects Published</span></div><div class="stat"><b style="color:#00D4FF">● Live</b><span>Connected to Firebase</span></div></div>
+<div class="card"><h2>+ Add New Project</h2><p>Title + Link + Description only. Make description rich — features, price, delivery, who e be for.</p>
+<label>Project Title</label><input id="title" placeholder="e.g. E-Commerce Website for Fashion Store">
+<label>Project Link</label><input id="link" placeholder="https://example.com">
+<label>Project Description</label><textarea id="desc" placeholder="Write everything here..."></textarea>
+<button class="btn" onclick="save()">Publish Project →</button>
+<button class="btn btn2" onclick="clearForm()">Clear Form</button></div>
+<div class="card"><h2>Published Projects</h2><p>Live on your website right now.</p></div>
+<div id="list"><p style="color:#AAB0D6;font-size:13px">Loading projects...</p></div>
+</div>
+<footer>© 2026 <b>DE PROGRESS | Téchwïzärd</b> • All Rights Reserved<br><span style="font-size:11px">Designed with precision. Powered by Firebase.</span></footer>
+<div id="toast"></div>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyA7kc5k0grcN_KyyCvicob3bExaMsVNzwM",
+  authDomain: "de-progress-tech.firebaseapp.com",
+  projectId: "de-progress-tech",
+  storageBucket: "de-progress-tech.firebasestorage.app",
+  messagingSenderId: "541812385171",
+  appId: "1:541812385171:web:34cbaff6155144142a7466",
+  measurementId: "G-0XDLBW9YB0"
+};
+firebase.initializeApp(firebaseConfig);
+var db = firebase.firestore();
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(function(){t.style.display='none'},2500);}
+function clearForm(){document.getElementById('title').value='';document.getElementById('desc').value='';document.getElementById('link').value='';}
+function save(){var t=document.getElementById('title').value.trim();var d=document.getElementById('desc').value.trim();var l=document.getElementById('link').value.trim()||'#';if(!t||!d){toast('Fill title and description');return;}db.collection("projects").add({title:t,desc:d,link:l,createdAt:new Date()}).then(function(){toast('Published Successfully ✔');clearForm();});}
+db.collection("projects").orderBy("createdAt","desc").onSnapshot(function(snap){document.getElementById('totalCount').textContent=snap.size;var h='';snap.forEach(function(doc){var p=doc.data();var safeDesc=(p.desc||'').replace(/</g,'&lt;');var safeTitle=(p.title||'').replace(/</g,'&lt;');h+='<div class="proj"><h3>'+safeTitle+'</h3><p>'+safeDesc+'</p><div style="margin-top:8px"><a href="'+p.link+'" target="_blank">'+p.link+'</a></div><div class="row"><a class="open" href="'+p.link+'" target="_blank">Open Link ↗</a><button class="del" onclick="delProject(\''+doc.id+'\')">Delete</button></div></div>';});document.getElementById('list').innerHTML=h||'<p style="color:#AAB0D6">No projects yet. Add your first one above.</p>';},function(){document.getElementById('list').innerHTML='<p style="color:#FF7A9A">Firebase not connected. Replace the placeholder line with your firebaseConfig.</p>';});
+function delProject(id){if(confirm('Delete this project?')){db.collection("projects").doc(id).delete().then(function(){toast('Deleted');});}}
+</script>
+</body>
+  </html>
