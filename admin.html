@@ -44,19 +44,13 @@ footer b{color:#fff}
 </style>
 </head>
 <body>
-
-
-<style>
-#lockScreen{position:fixed;inset:0;background:linear-gradient(135deg,#6366f1,#8b5cf6,#ec4899);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;font-family:system-ui,sans-serif}
-.lock-card{background:rgba(255,255,255,0.95);width:100%;max-width:360px;border-radius:24px;padding:30px 24px;text-align:center;box-shadow:0 20px 40px rgba(0,0,0,0.25)}
-.lock-logo{width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,#6366f1,#ec4899);color:white;display
 <div class="top"><div class="top-inner"><div class="logo">DE PROGRESS <span>TECH</span></div><div class="badge">ADMIN • LIVE</div></div></div>
 <div class="wrap">
-<div class="hero"><h1>Welcome back,<br><em>DE PROGRESS</em> Manage your work.</h1><p>Add projects here 👇</p></div>
+<div class="hero"><h1>Welcome back,<br><em><b>DE PROGRESS👋</b></em> Manage your work.</h1><p>Add projects here .</p></div>
 <div class="stats"><div class="stat"><b id="totalCount">0</b><span>Total Projects Published</span></div><div class="stat"><b style="color:#00D4FF">● Live</b><span>Connected to Firebase</span></div></div>
-<div class="card"><h2>+ Add New Project</h2><p>Title + Link + Description only. Make description rich — features.</p>
+<div class="card"><h2>+ Add New Project</h2><p>Title + Link + Description only.</p>
 <label>Project Title</label><input id="title" placeholder="e.g. E-Commerce ">
-<label>Project Link</label><input id="link" placeholder="https://.com">
+<label>Project Link</label><input id="link" placeholder="https://example.com">
 <label>Project Description</label><textarea id="desc" placeholder="Write everything here..."></textarea>
 <button class="btn" onclick="save()">Publish Project →</button>
 <button class="btn btn2" onclick="clearForm()">Clear Form</button></div>
@@ -86,4 +80,4 @@ db.collection("projects").orderBy("createdAt","desc").onSnapshot(function(snap){
 function delProject(id){if(confirm('Delete this project?')){db.collection("projects").doc(id).delete().then(function(){toast('Deleted');});}}
 </script>
 </body>
-  </html>
+</html>
