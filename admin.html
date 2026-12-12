@@ -44,6 +44,32 @@ footer b{color:#fff}
 </style>
 </head>
 <body>
+  <!-- ADMIN LOCK - De Progress Tech -->
+<div id="lockScreen" style="position:fixed;inset:0;background:#0f172a;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;">
+  <h2 style="color:white;font-size:22px;">🔒 De Progress Tech</h2>
+  <p style="color:#94a3b8;">Admin Only - Login to Continue</p>
+  <input id="adminEmail" type="email" placeholder="Admin Email" style="padding:12px;width:100%;max-width:300px;border-radius:10px;border:none;margin:5px 0;">
+  <input id="adminPass" type="password" placeholder="Admin Password" style="padding:12px;width:100%;max-width:300px;border-radius:10px;border:none;margin:5px 0;">
+  <button onclick="unlockAdmin()" style="padding:12px 25px;background:#6366f1;color:white;border:none;border-radius:10px;font-weight:bold;margin-top:10px;">Login</button>
+  <p id="passError" style="color:#f87171;display:none;">Wrong email or password! Only admin can login.</p>
+</div>
+
+<script>
+function unlockAdmin(){
+  var email = document.getElementById('adminEmail').value.trim();
+  var pass = document.getElementById('adminPass').value;
+  if(email === "deprogresstech@yahoo.com" && pass === "Depro23"){
+    document.getElementById('lockScreen').style.display = 'none';
+  } else {
+    document.getElementById('passError').style.display = 'block';
+  }
+}
+</script>
+  <!-- ADMIN LOCK - De Progress Tech | Designed -->
+<style>
+#lockScreen{position:fixed;inset:0;background:linear-gradient(135deg,#6366f1,#8b5cf6,#ec4899);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;font-family:system-ui,sans-serif}
+.lock-card{background:rgba(255,255,255,0.95);width:100%;max-width:360px;border-radius:24px;padding:30px 24px;text-align:center;box-shadow:0 20px 40px rgba(0,0,0,0.25)}
+.lock-logo{width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,#6366f1,#ec4899);color:white;display
 <div class="top"><div class="top-inner"><div class="logo">DE PROGRESS <span>TECH</span></div><div class="badge">ADMIN • LIVE</div></div></div>
 <div class="wrap">
 <div class="hero"><h1>Welcome back,<br><em>DE PROGRESS</em> Manage your work.</h1><p>Add projects here 👇</p></div>
